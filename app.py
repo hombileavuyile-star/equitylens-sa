@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
+from company_comparison import compare_companies
 
 from financial_analysis import calculate_ratios
 from valuation import calculate_dcf
@@ -21,11 +22,12 @@ st.sidebar.title("Navigation")
 page = st.sidebar.radio(
     "Select Module",
     [
-        "Company Analysis",
-        "DCF Valuation",
-        "Portfolio Analytics",
-        "About"
-    ]
+    "Company Analysis",
+    "Company Comparison",
+    "DCF Valuation",
+    "Portfolio Analytics",
+    "About"
+]
 )
 
 if page == "Company Analysis":
@@ -63,7 +65,44 @@ if page == "Company Analysis":
             ratios.rename("Result"),
             use_container_width=True
         )
+elif page == "Company Comparison":
+    st.header("Company Financial Comparison")
+    st.caption(
+        "Compare financial performance across four illustrative companies."
+    )
 
+    try:
+        comparison = compare_companies()
+
+        selected = st.multiselect(
+            "Select companies",
+            comparison["company"].tolist(),
+            default=comparison["company"].tolist()
+        )
+
+        filtered = comparison[
+            comparison["company"].isin(selected)
+        ]
+
+        st.subheader("Financial Performance")
+        st.dataframe(
+            filtered.set_index("company"),
+            use_container_width=True
+        )
+
+        st.subheader("Profitability Comparison")
+        chart_data = filtered.set_index("company")[
+            ["ROE (%)", "ROA (%)", "Net Profit Margin (%)"]
+        ]
+        st.bar_chart(chart_data)
+
+        st.subheader("Financial Leverage")
+        st.bar_chart(
+            filtered.set_index("company")[["Debt-to-Equity"]]
+        )
+
+    except Exception as error:
+        st.error(f"Unable to load comparison: {error}")
 elif page == "DCF Valuation":
     st.header("Discounted Cash Flow Valuation")
     st.write("Estimate intrinsic company value using your assumptions.")
