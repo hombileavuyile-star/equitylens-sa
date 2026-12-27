@@ -67,6 +67,7 @@ if page == "Company Analysis":
             ratios.rename("Result"),
             use_container_width=True
         )
+
 elif page == "Company Comparison":
     st.header("Company Financial Comparison")
     st.caption(
@@ -105,7 +106,9 @@ elif page == "Company Comparison":
 
     except Exception as error:
         st.error(f"Unable to load comparison: {error}")
-        elif page == "Capitec Research":
+
+
+elif page == "Capitec Research":
     st.header("Capitec Bank Holdings Limited")
     st.caption("JSE: CPI | Banking sector | South Africa")
 
@@ -146,19 +149,17 @@ elif page == "Company Comparison":
     )
 
     st.subheader("Research Source")
-    st.write(
-        "Source: Capitec official interim financial results."
-    )
+    st.write("Source: Capitec official interim financial results.")
     st.link_button(
         "View Official Financial Results",
         CAPITEC_DATA["source"]
     )
 
     st.caption(
-        "All financial figures are reported in South African rand. "
-        "Interim figures cover six months and should not be "
-        "compared directly with full-year figures."
+        "Figures are in South African rand. Interim figures cover "
+        "six months and should not be compared directly with full-year figures."
     )
+
 elif page == "DCF Valuation":
     st.header("Discounted Cash Flow Valuation")
     st.write("Estimate intrinsic company value using your assumptions.")
