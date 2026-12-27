@@ -5,6 +5,7 @@ import numpy as np
 from company_comparison import compare_companies
 
 from financial_analysis import calculate_ratios
+from capitec_data import CAPITEC_DATA, get_capitec_data
 from valuation import calculate_dcf
 from portfolio import analyse_portfolio
 
