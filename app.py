@@ -25,6 +25,7 @@ page = st.sidebar.radio(
     [
     "Company Analysis",
     "Company Comparison",
+    "Capitec Research",
     "DCF Valuation",
     "Portfolio Analytics",
     "About"
